@@ -1,0 +1,16 @@
+services:
+  mi_api_backend:
+    build: ./backend
+    container_name: mi_api_backend
+    restart: unless-stopped
+    ports:
+      - "8010:8000" # Tu VPS expone el 8010
+
+  mi_web_frontend:
+    image: nginx:alpine
+    container_name: mi_web_frontend
+    restart: unless-stopped
+    ports:
+      - "3010:80" # Tu VPS expone el 3010
+    volumes:
+      - ./frontend:/usr/share/nginx/html

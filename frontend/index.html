@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Nueva Arquitectura</title>
+    <style>
+        body { font-family: sans-serif; padding: 40px; background-color: #1a1a1a; color: white;}
+        button { padding: 10px 20px; cursor: pointer; font-size: 16px; background: #007bff; color: white; border: none; border-radius: 5px;}
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+
+    <h1>Frontend independiente</h1>
+    <button id="botonSaludo">Preguntar al servidor</button>
+    <h3 id="textoRespuesta">...</h3>
+
+    <script>
+        const boton = document.getElementById('botonSaludo');
+        const texto = document.getElementById('textoRespuesta');
+
+        boton.addEventListener('click', async () => {
+            texto.innerText = "Cargando...";
+            try {
+                // Aquí llamamos a tu API real alojada en el VPS
+                const respuesta = await fetch('https://api.sergioalmansa.dev/api/saludo');
+                const datos = await respuesta.json();
+                texto.innerText = datos.mensaje;
+            } catch (error) {
+                texto.innerText = "¡Ups! El backend está apagado.";
+            }
+        });
+    </script>
+
+</body>
+</html>
