@@ -23,7 +23,7 @@
             texto.innerText = "Cargando...";
             try {
                 // Aquí llamamos a tu API real alojada en el VPS
-                const respuesta = await fetch('https://api.sergioalmansa.dev/api/saludo');
+                const respuesta = await fetch('https://api-v2.sergioalmansa.dev/api/saludo');
                 const datos = await respuesta.json();
                 texto.innerText = datos.mensaje;
             } catch (error) {
